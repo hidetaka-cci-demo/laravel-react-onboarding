@@ -3,7 +3,11 @@ version: "2.1"
 jobs:
   build-and-test:
     docker:
-      - image: cimg/php:8.6.0
+      - image: cimg/php:8.6.0-node
+    environment:
+      APP_KEY: base64:MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDE=
+      DB_CONNECTION: sqlite
+      DB_DATABASE: ":memory:"
     steps:
       - checkout
       - run:
@@ -12,6 +16,9 @@ jobs:
       - run:
           name: install
           command: composer install
+      - run:
+          name: build frontend
+          command: npm ci && npm run build
       - run:
           name: test
           command: circleci testsuite run "ci tests"
