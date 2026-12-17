@@ -2,11 +2,11 @@ name: ci tests
 discover: find tests -type f -name '*Test.php'
 run: vendor/bin/pest --log-junit "<< outputs.junit >>" << test.atoms >>
 outputs:
-  junit: /tmp/test-results/results.xml
+    junit: /tmp/test-results/results.xml
 options:
-  timeout: 10m
-  full-test-run-paths:
-    - .circleci/config.yml
-    - .circleci/info.yml
-    - package-lock.json
-    - package.json
+    timeout: 10m
+    full-test-run-paths:
+        - .circleci/config.yml
+        - .circleci/info.yml
+        - package-lock.json
+        - package.json
