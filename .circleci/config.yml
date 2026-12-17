@@ -20,6 +20,12 @@ jobs:
                   name: build frontend
                   command: npm ci && npm run build
             - run:
+                  name: frontend lint and format
+                  command: npm run check
+            - run:
+                  name: frontend type check
+                  command: npm run types:check
+            - run:
                   name: test
                   command: circleci testsuite run "ci tests"
 workflows:
